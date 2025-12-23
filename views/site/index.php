@@ -7,78 +7,77 @@ $this->title = 'Буквоежка - Обмен книгами';
 ?>
 <div class="site-index">
     <!-- Слайдер с 4 изображениями -->
-    <div class="mb-5">
-        <div id="mainSlider" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
-            <!-- Индикаторы -->
-            <div class="carousel-indicators">
-                <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="0" class="active"></button>
-                <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="1"></button>
-                <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="2"></button>
-                <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="3"></button>
-            </div>
-            
-            <!-- Слайды -->
-            <div class="carousel-inner rounded" style="height: 350px;">
-                <!-- Слайд 1 -->
-                <div class="carousel-item active">
-                    <div class="position-relative h-100">
-                        <?= Html::img('../../web/image/slider1.jpg', [
-                            'class' => 'd-block w-100 h-100',
-                            'style' => 'object-fit: cover;',
-                            'alt' => 'Книжный обмен'
-                        ]) ?>
-                        <div class="carousel-caption bg-dark bg-opacity-50 p-3 rounded">
-                            <h4>Обменивайтесь книгами</h4>
-                            <p>Находите новые книги и делитесь своими</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Слайд 2 -->
-                <div class="carousel-item">
-                    <div class="position-relative h-100">
-                        <?= Html::img('../../web/image/slider2.jpg', [
-                            'class' => 'd-block w-100 h-100',
-                            'style' => 'object-fit: cover;',
-                            'alt' => 'Чтение'
-                        ]) ?>
-                        <div class="carousel-caption bg-dark bg-opacity-50 p-3 rounded">
-                            <h4>Расширяйте кругозор</h4>
-                            <p>Открывайте для себя новые авторы и жанры</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Слайд 3 -->
-                <div class="carousel-item">
-                    <div class="position-relative h-100">
-                        <?= Html::img('../../web/image/slider3.jpg', [
-                            'class' => 'd-block w-100 h-100',
-                            'style' => 'object-fit: cover;',
-                            'alt' => 'Библиотека'
-                        ]) ?>
-                        <div class="carousel-caption bg-dark bg-opacity-50 p-3 rounded">
-                            <h4>Создайте свою библиотеку</h4>
-                            <p>Собирайте коллекцию любимых книг</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Слайд 4 -->
-                <div class="carousel-item">
-                    <div class="position-relative h-100">
-                        <?= Html::img('../../web/image/slider4.jpg', [
-                            'class' => 'd-block w-100 h-100',
-                            'style' => 'object-fit: cover;',
-                            'alt' => 'Сообщество'
-                        ]) ?>
-                        <div class="carousel-caption bg-dark bg-opacity-50 p-3 rounded">
-                            <h4>Присоединяйтесь к сообществу</h4>
-                            <p>Общайтесь с другими читателями</p>
-                        </div>
-                    </div>
+    <div id="mainCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+    <!-- Индикаторы -->
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active" aria-label="Слайд 1"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1" aria-label="Слайд 2"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2" aria-label="Слайд 3"></button>
+        <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="3" aria-label="Слайд 4"></button>
+    </div>
+    
+    <!-- Слайды -->
+    <div class="carousel-inner rounded" style="height: 350px;">
+        <!-- Слайд 1 -->
+        <div class="carousel-item active h-100">
+            <div class="position-relative h-100">
+                <?= Html::img('@web/image/slider1.jpg', [
+                    'class' => 'd-block w-100 h-100',
+                    'style' => 'object-fit: cover;',
+                    'alt' => 'Книжный обмен'
+                ]) ?>
+                <div class="carousel-caption bg-dark bg-opacity-50 p-3 rounded">
+                    <h4>Обменивайтесь книгами</h4>
+                    <p>Находите новые книги и делитесь своими</p>
                 </div>
             </div>
+        </div>
+        
+        <!-- Слайд 2 -->
+        <div class="carousel-item h-100">
+            <div class="position-relative h-100">
+                <?= Html::img('@web/image/slider2.jpg', [
+                    'class' => 'd-block w-100 h-100',
+                    'style' => 'object-fit: cover;',
+                    'alt' => 'Чтение'
+                ]) ?>
+                <div class="carousel-caption bg-dark bg-opacity-50 p-3 rounded">
+                    <h4>Расширяйте кругозор</h4>
+                    <p>Открывайте для себя новых авторов и жанры</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Слайд 3 -->
+        <div class="carousel-item h-100">
+            <div class="position-relative h-100">
+                <?= Html::img('@web/image/slider3.jpg', [
+                    'class' => 'd-block w-100 h-100',
+                    'style' => 'object-fit: cover;',
+                    'alt' => 'Библиотека'
+                ]) ?>
+                <div class="carousel-caption bg-dark bg-opacity-50 p-3 rounded">
+                    <h4>Создайте свою библиотеку</h4>
+                    <p>Собирайте коллекцию любимых книг</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Слайд 4 -->
+        <div class="carousel-item h-100">
+            <div class="position-relative h-100">
+                <?= Html::img('@web/image/slider4.jpg', [
+                    'class' => 'd-block w-100 h-100',
+                    'style' => 'object-fit: cover;',
+                    'alt' => 'Сообщество'
+                ]) ?>
+                <div class="carousel-caption bg-dark bg-opacity-50 p-3 rounded">
+                    <h4>Присоединяйтесь к сообществу</h4>
+                    <p>Общайтесь с другими читателями</p>
+                </div>
+            </div>
+        </div>
+    </div>
             
             <!-- Кнопки навигации -->
             <button class="carousel-control-prev" type="button" data-bs-target="#mainSlider" data-bs-slide="prev">
