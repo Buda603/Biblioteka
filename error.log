@@ -248,3 +248,4 @@
 [Tue Dec 23 00:13:04.413814 2025] [php:warn] [pid 3003648] [client 192.168.4.149:63547] PHP Warning:  Undefined variable $message in /srv/users/evvjzxfc/ndnfhxs-m2/views/site/error.php on line 17
 [Tue Dec 23 00:38:36.315032 2025] [php:warn] [pid 3097419] [client 192.168.4.149:49245] PHP Warning:  Undefined variable $name in /srv/users/evvjzxfc/ndnfhxs-m2/views/site/error.php on line 10
 [Tue Dec 23 00:38:36.315188 2025] [php:warn] [pid 3097419] [client 192.168.4.149:49245] PHP Warning:  Undefined variable $message in /srv/users/evvjzxfc/ndnfhxs-m2/views/site/error.php on line 17
+[Tue Dec 23 02:19:13.333986 2025] [php:error] [pid 3428305] [client 192.168.4.149:59310] PHP Fatal error:  Cannot redeclare app\\models\\BookCard::rules() in /srv/users/evvjzxfc/ndnfhxs-m2/models/BookCard.php on line 196, referer: http://ndnfhxs-m2.prof.ru/site/index

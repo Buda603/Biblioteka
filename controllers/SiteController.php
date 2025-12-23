@@ -279,4 +279,32 @@ class SiteController extends Controller
             }
         }
     }
+    // Добавьте эти методы в SiteController
+public function actionGetCoverTypeDescriptions()
+{
+    Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+    
+    $types = \app\models\CoverType::find()->all();
+    $result = [];
+    
+    foreach ($types as $type) {
+        $result[$type->id] = $type->description;
+    }
+    
+    return $result;
+}
+
+public function actionGetConditionDescriptions()
+{
+    Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+    
+    $conditions = \app\models\BookCondition::find()->all();
+    $result = [];
+    
+    foreach ($conditions as $condition) {
+        $result[$condition->id] = $condition->description;
+    }
+    
+    return $result;
+}
 }
