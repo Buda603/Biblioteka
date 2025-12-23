@@ -5,7 +5,6 @@ use Yii;
 use yii\db\ActiveRecord;
 use yii\web\UploadedFile;
 use yii\helpers\FileHelper;
-use yii\helpers\ArrayHelper;
 
 class BookCard extends ActiveRecord
 {
@@ -23,14 +22,11 @@ class BookCard extends ActiveRecord
     {
         return [
             [['author', 'title', 'wish_or_share'], 'required'],
-            [['author', 'title', 'publisher', 'genre'], 'string', 'max' => 255],
+            [['author', 'title', 'publisher'], 'string', 'max' => 255],
             ['publish_year', 'integer', 'min' => 1000, 'max' => date('Y')],
             ['wish_or_share', 'in', 'range' => [self::TYPE_WISH, self::TYPE_SHARE]],
-            
-            // Используем ID вместо текстовых значений
-            ['cover_type_id', 'integer'],
-            ['condition_id', 'integer'],
-            
+            ['cover_type', 'string', 'max' => 50],
+            ['condition', 'string', 'max' => 100],
             ['status_id', 'default', 'value' => 1],
             ['imageFile', 'image', 'skipOnEmpty' => true],
         ];
@@ -39,21 +35,14 @@ class BookCard extends ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'user_id' => 'Пользователь',
             'author' => 'Автор',
             'title' => 'Название книги',
-            'genre' => 'Жанр',
             'wish_or_share' => 'Тип карточки',
             'publisher' => 'Издательство',
             'publish_year' => 'Год издания',
-            'cover_type_id' => 'Тип переплета',
-            'condition_id' => 'Состояние книги',
+            'cover_type' => 'Тип переплета',
+            'condition' => 'Состояние книги',
             'imageFile' => 'Изображение книги',
-            'status_id' => 'Статус',
-            'admin_comment' => 'Комментарий администратора',
-            'created_at' => 'Дата создания',
-            'updated_at' => 'Дата обновления',
         ];
     }
     
@@ -62,30 +51,14 @@ class BookCard extends ActiveRecord
         if (parent::beforeSave($insert)) {
             if ($insert) {
                 $this->user_id = Yii::$app->user->id;
-                $this->status_id = 1; // На рассмотрении
+                $this->status_id = 1;
                 $this->created_at = time();
-                
-                // Значения по умолчанию для новых колонок
-                if (empty($this->condition_id)) {
-                    $this->condition_id = 2; // "Нормальное" по умолчанию
-                }
-                if (empty($this->cover_type_id)) {
-                    $this->cover_type_id = 1; // "Твердый" по умолчанию
-                }
             }
-            
             $this->updated_at = time();
             return true;
         }
         return false;
     }
-    
-    public function getUser()
-    {
-        return $this->hasOne(User::class, ['id' => 'user_id']);
-    }
-    
-    // Методы для выпадающих списков
     
     public function getTypeOptions()
     {
@@ -97,23 +70,33 @@ class BookCard extends ActiveRecord
     
     public function getCoverTypeOptions()
     {
-        // Статический массив пока нет таблицы
-        return [
-            1 => 'Твердый',
-            2 => 'Мягкий',
-        ];
+        return ['Твердый' => 'Твердый', 'Мягкий' => 'Мягкий'];
     }
     
     public function getConditionOptions()
     {
-        // Статический массив пока нет таблицы
         return [
-            1 => 'Идеальное',
-            2 => 'Нормальное',
-            3 => 'Требует внимания',
-            4 => 'Годится чтобы подпирать ножку стола',
+            'Идеальное' => 'Идеальное',
+            'Нормальное' => 'Нормальное',
+            'Требует внимания' => 'Требует внимания',
+            'Годится чтобы подпирать ножку стола' => 'Годится чтобы подпирать ножку стола',
         ];
     }
+    
+    public function uploadImage()
+    {
+        if ($this->imageFile) {
+            $uploadPath = Yii::getAlias('@webroot/uploads/');
+            FileHelper::createDirectory($uploadPath);
+            $fileName = uniqid() . '.' . $this->imageFile->extension;
+            if ($this->imageFile->saveAs($uploadPath . $fileName)) {
+                $this->image_path = '/uploads/' . $fileName;
+                return true;
+            }
+        }
+        return false;
+    }
+        // Добавьте эти методы в конец класса BookCard
     
     public function getStatusOptions()
     {
@@ -135,56 +118,12 @@ class BookCard extends ActiveRecord
     public function getCoverTypeName()
     {
         $options = $this->getCoverTypeOptions();
-        return $options[$this->cover_type_id] ?? 'Не указано';
+        return $options[$this->cover_type] ?? 'Не указано';
     }
     
     public function getConditionName()
     {
         $options = $this->getConditionOptions();
-        return $options[$this->condition_id] ?? 'Не указано';
-    }
-    
-    public function getImageUrl()
-    {
-        if (empty($this->image_path)) {
-            return '/images/no-image.jpg';
-        }
-        
-        if (strpos($this->image_path, '/') === 0) {
-            return $this->image_path;
-        } else {
-            return '/' . $this->image_path;
-        }
-    }
-    
-    public function uploadImage()
-    {
-        if ($this->imageFile) {
-            $uploadPath = Yii::getAlias('@webroot/uploads/');
-            if (!file_exists($uploadPath)) {
-                FileHelper::createDirectory($uploadPath, 0775, true);
-            }
-            
-            $fileName = uniqid() . '.' . $this->imageFile->extension;
-            $filePath = $uploadPath . $fileName;
-            
-            if ($this->imageFile->saveAs($filePath)) {
-                $this->image_path = '/uploads/' . $fileName;
-                return true;
-            }
-        }
-        return false;
-    }
-    
-    // Проверка возможности архивации
-    public function canArchive()
-    {
-        return $this->status_id == 2; // Только опубликованные
-    }
-    
-    // Проверка возможности удаления
-    public function canDelete()
-    {
-        return true; // Всегда можно удалить
+        return $options[$this->condition] ?? 'Не указано';
     }
 }
